@@ -1,35 +1,32 @@
-import fs from "fs";
-import path from "path";
-import AurisClient from "../structures/Client";
-import Command from "../structures/Command";
-import { logger } from "../structures/Logger";
+import type { Command } from '../types/Command.ts';
+import { MessageFlags, Events, type Client } from 'discord.js';
 
-export default class CommandHandler {
-  constructor(private client: AurisClient) {}
+import play from '../commands/music/Play.ts';
+import ping from '../commands/info/ping.ts';
 
-  public load() {
-    const commandsPath = path.join(__dirname, "../commands");
-    if (!fs.existsSync(commandsPath)) return;
+const commands: Command[] = [play, ping];
 
-    const folders = fs.readdirSync(commandsPath);
+export function setupCommands(client: Client) {
+  client.once(Events.ClientReady, async (ready) => {
+    await ready.application.commands.set(commands.map((command) => command.data));
+  });
 
-    for (const folder of folders) {
-      const folderPath = path.join(commandsPath, folder);
-      const files = fs
-        .readdirSync(folderPath)
-        .filter((file) => file.endsWith(".ts") || file.endsWith(".js"));
+  client.on(Events.InteractionCreate, async (interaction) => {
+    if (!interaction.isChatInputCommand() || !interaction.inCachedGuild()) return;
 
-      for (const file of files) {
-        const filePath = path.join(folderPath, file);
-        const { default: CommandClass } = require(filePath);
+    const command = commands.find((entry) => entry.data.name === interaction.commandName);
 
-        if (CommandClass && CommandClass.prototype instanceof Command) {
-          const command = new CommandClass(this.client);
-          this.client.commands.set(command.data.name, command);
+    if (!command) return;
 
-          logger.debug(`Loaded command: ${command.data.name}`);
-        }
-      }
+    try {
+      await command.run(interaction);
+    } catch (error) {
+      console.error(`/${interaction.commandName} failed:`, error);
+
+      const reply = { content: 'Something went wrong.', flags: MessageFlags.Ephemeral } as const;
+
+      if (interaction.deferred || interaction.replied) await interaction.followUp(reply);
+      else await interaction.reply(reply);
     }
-  }
+  });
 }

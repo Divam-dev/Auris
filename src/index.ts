@@ -1,9 +1,12 @@
-import "dotenv/config";
-import AurisClient from "./structures/Client";
-import { AntiCrash } from "./handlers/AntiCrash";
+import 'dotenv/config';
 
-const antiCrash = new AntiCrash();
-antiCrash.init();
+import { client } from './core/client.ts';
+import { player } from './core/player.ts';
 
-const client = new AurisClient();
-client.start();
+import { setupCommands } from './handlers/CommandHandler.ts';
+import { setupPlayerEvents } from './handlers/PlayerHandler.ts';
+
+setupCommands(client);
+setupPlayerEvents(player);
+
+await client.login(process.env.DISCORD_TOKEN);
