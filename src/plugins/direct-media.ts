@@ -3,7 +3,7 @@ import { definePlugin, Track } from 'discord-player';
 const audioUrl = /^https?:\/\/.+\.(mp3|ogg|wav)(\?.*)?$/i;
 
 export const directMedia = definePlugin({
-  id: 'example.direct-media',
+  id: 'auris.direct-media',
 
   setup(ctx) {
     // Claim queries that look like audio links.

@@ -1,7 +1,7 @@
-import type { Command } from '../types/Command.ts';
+import type { Command } from '../types/command.ts';
 import { MessageFlags, Events, type Client } from 'discord.js';
 
-import play from '../commands/music/Play.ts';
+import play from '../commands/music/play.ts';
 import ping from '../commands/info/ping.ts';
 
 const commands: Command[] = [play, ping];
@@ -19,7 +19,22 @@ export function setupCommands(client: Client) {
     if (!command) return;
 
     try {
-      await command.run(interaction);
+      if (command.requireVoiceChannel) {
+        const channel = interaction.member.voice.channel;
+        const botChannel = interaction.guild.members.me?.voice.channel;
+
+        if (!channel || (botChannel && channel.id !== botChannel.id)) {
+          await interaction.reply({
+            content: botChannel ? `Join <#${botChannel.id}> first.` : 'Join a voice channel first.',
+            flags: MessageFlags.Ephemeral,
+          });
+          return;
+        }
+
+        await command.run(interaction, channel);
+      } else {
+        await command.run(interaction);
+      }
     } catch (error) {
       console.error(`/${interaction.commandName} failed:`, error);
 
