@@ -17,8 +17,8 @@
     "format:check": "oxfmt src --check"
   },
   "dependencies": {
-    "@remedia/node": "0.4.0",
-    "discord-player": "8.0.0-dev.15",
+    "@remedia/node": "0.5.2",
+    "discord-player": "8.0.0-dev.16",
     "discord.js": "^14.28.1",
     "dotenv": "^18.0.10"
   },

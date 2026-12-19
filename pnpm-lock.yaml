@@ -186,11 +186,11 @@ importers:
   .:
     dependencies:
       '@remedia/node':
-        specifier: 0.4.0
-        version: 0.4.0
+        specifier: 0.5.2
+        version: 0.5.2
       discord-player:
-        specifier: 8.0.0-dev.15
-        version: 8.0.0-dev.15(@remedia/node@0.4.0)
+        specifier: 8.0.0-dev.16
+        version: 8.0.0-dev.16(@remedia/node@0.5.2)
       discord.js:
         specifier: ^14.28.1
         version: 14.28.1
@@ -213,8 +213,8 @@ importers:
 
 packages:
 
-  '@discord-player/plugin-host@8.0.0-dev.15':
-    resolution: {integrity: sha512-vitUcrexGXh2WF8/71CyRSTdeWONUKzP6SeFtuRe1uQ1LssgPHMakHzWDlEJyI+XddwwhSWciDK2Z6B35EdSUQ==}
+  '@discord-player/plugin-host@8.0.0-dev.16':
+    resolution: {integrity: sha512-xib0yQjVQxFJP6B59nQqTojYwqtskUo1fBYn7Lla7cM3ewKttGatufATv9o8mfLwUbQ5qyGCeWzL72c0dzBzKQ==}
 
   '@discordjs/builders@1.15.0':
     resolution: {integrity: sha512-AifaDWTw6WUDhKBn8E6mwwoyjDAcfsYq+ZE0nKSu1dMH1NLR22D3hGkNx+ctEv8NqHEHdAZnP5REteHDmn1lkA==}
@@ -488,103 +488,103 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@remedia/client@0.4.0':
-    resolution: {integrity: sha512-Xy7gNTWODzzio/l6uwx4sqSfKCaQseqqoVcQw/GV3iuZLgW0yUNWgQZLHurojUnhO2qT/U3XMtDpo2e6qH3j3w==}
+  '@remedia/client@0.5.2':
+    resolution: {integrity: sha512-odzRaZIWZc3L3Bp+1eBvQTHJdxQD/aXe5xWKMbz13MOF0msidjv9J2EVJ+hq6V8F0o8bXPbmUL3jytVHevYUQQ==}
     engines: {node: '>=22.18.0'}
     peerDependencies:
-      '@remedia/node': 0.4.0
+      '@remedia/node': 0.5.2
     peerDependenciesMeta:
       '@remedia/node':
         optional: true
 
-  '@remedia/node-android-arm-eabi@0.4.0':
-    resolution: {integrity: sha512-XRwNWpLMPF61aNR3rdavVdLopKhLcCufJ5XyJuS2xwxnV82hXW+QBFfY8Rj9qktFvemJQHDFKQZtN5zRdR+fjQ==}
+  '@remedia/node-android-arm-eabi@0.5.2':
+    resolution: {integrity: sha512-T8mPp8/AWfDc/N+AGwEkDAOs3aYOqyrMaSbOfPOis+qkyQ3K/tSnfgQO/hoikIXfriZLe7+70eLgX69SQvoWsg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm]
     os: [android]
 
-  '@remedia/node-android-arm64@0.4.0':
-    resolution: {integrity: sha512-dMcAi6ZbUFSMAdZqyMfzU3SquvE6dvW9vPQeMQ/ByIDVjQ5VfsZJV/yJqjr6fnGx4plhuGl5crj7JYrS/2sIyA==}
+  '@remedia/node-android-arm64@0.5.2':
+    resolution: {integrity: sha512-LORDptu5VFNraeT0FtqaUc3yCOfh0MkiyXS8FqWO5WkTkeg0mJN3cjh/qSikBu/7Rx7xw5Kn1f0V7FxHRTs8lw==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [android]
 
-  '@remedia/node-darwin-arm64@0.4.0':
-    resolution: {integrity: sha512-cfsQEH2BbDt5xCKBKug9vl6h4LORQAGxNeCFirdsSa+HhUq2xM2hX35HdcCrD0Thrr5qfuLJxjAESgFlEnESvg==}
+  '@remedia/node-darwin-arm64@0.5.2':
+    resolution: {integrity: sha512-MGSjyEnVgJUqbOan0LtEDsWS6kHvDR3GIVM41QaefY+DvuC465MZM2J+t1j47FTuumWnCEHhc1tfy2uOGMfzfg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [darwin]
 
-  '@remedia/node-darwin-x64@0.4.0':
-    resolution: {integrity: sha512-wV/1qmNgyoVguvO1YA3kaPDBskXQvSXvpcdb6qM6RvWOpHMUOq8FSyW9koqd+nxPcF0sfvkK0yEszj+yUqAiUw==}
+  '@remedia/node-darwin-x64@0.5.2':
+    resolution: {integrity: sha512-bzrQb0OH6kKcLjjBavtOrkCOLV+LgLnucdmA7p2lwGiEuv0IV9/QSXR19RCYoFVQey/awzbH/wIukSF4xNEOIA==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [darwin]
 
-  '@remedia/node-freebsd-x64@0.4.0':
-    resolution: {integrity: sha512-fN1d5KbBU8QVfjYybojOukx8p8hOASWOlPAl2QBEpYHii7DW0BRhAqCqtvP253cyD/EqOVoPNlnZgSpl4XT3Lg==}
+  '@remedia/node-freebsd-x64@0.5.2':
+    resolution: {integrity: sha512-O2pAR5EVzPIZPb9RaaZYjFpYHPYPB6Ry8cLCu04iLtsSjWIqHzVSXGo4gmI60jneIhWafCRNvOv21i41Ar5mKw==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [freebsd]
 
-  '@remedia/node-linux-arm-gnueabihf@0.4.0':
-    resolution: {integrity: sha512-4Vj+0o+nzdrIHEbUCG1Mx0S6UsLaC6/pbV4kBQUhJnFUvi1Dxry9A0BDkzppGc+9C6+vmvK4iHTvx6tOrCxrjg==}
+  '@remedia/node-linux-arm-gnueabihf@0.5.2':
+    resolution: {integrity: sha512-SQRSPZjVU05Nt4sWPcK56ul6BHqA9bbw3cjI0rbqoWPXXnOVcRTBbmG/S0rj4xOOVIgqaU6MheJZrEC53FdHNg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm]
     os: [linux]
 
-  '@remedia/node-linux-arm64-gnu@0.4.0':
-    resolution: {integrity: sha512-2yjWlkNNqL9V1cjoAIlT5HTVGRWPjhhcEKqje+skBkmFtXcAULS0ofOt39QPz5DprGRB1ZUWueHyr47qxQNBXQ==}
+  '@remedia/node-linux-arm64-gnu@0.5.2':
+    resolution: {integrity: sha512-YvHCo+dYsl36NL4fFIseZB5ao+NC0Co3SpdAagr2fsVXR8F0Jp+W9837Bvr4d74xpmjVuDTnms8DHGPgHzwMfg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@remedia/node-linux-arm64-musl@0.4.0':
-    resolution: {integrity: sha512-B4snNglLku3lpZgEqEhKUnVRNxJcsDuuVmjvlZsCUv02liDqm2IvCwokzcUcp1+J98b/JC/q4z3AsQM0kVRzKA==}
+  '@remedia/node-linux-arm64-musl@0.5.2':
+    resolution: {integrity: sha512-xRT1Iwz9sj7qOjuI+TJJ99Ji4GxSxaHxKQ0bQfyl/Z++qXed/TOM93K2bpHJG0BbxoJU0zSa3tugwYp7c92bNQ==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@remedia/node-linux-x64-gnu@0.4.0':
-    resolution: {integrity: sha512-o0Ay1rJCl/eeMCkFfi7lgUKqPxrXZohABV2jaWY1Vh/APcww4VEuqm+2qbnIbnk3HD3nEPaKkvhwOW2UI4wvgQ==}
+  '@remedia/node-linux-x64-gnu@0.5.2':
+    resolution: {integrity: sha512-kYqq5TiZKDDLumNlmpwcUHSUNxr2aZk0cQvJLmknUdHpUCO+3k8i9Qa+GaBJHOs5PLnok4is+RXjQP9eQho0uw==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@remedia/node-linux-x64-musl@0.4.0':
-    resolution: {integrity: sha512-1gAmewh8yvbeKM0H4vAAyZzDna1YwdXuurP2aKXJ5e6d0FBHg/UhKwbiiMTl6oNOClPhA3jZOBlwIa0xfxAwAg==}
+  '@remedia/node-linux-x64-musl@0.5.2':
+    resolution: {integrity: sha512-5J9+fV/+La1xJEi5BIVi4aofNNDyOUeFY1F4CAoyLgPCKaXUdRzYhAOn07TbGUG7/xTord6UlMchuNG6oLwkkQ==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@remedia/node-win32-arm64-msvc@0.4.0':
-    resolution: {integrity: sha512-zUOIC/cMu6Ftb8RuDJJMRk4LxwH16bm3Nk6l9LwHfcyTcL4a9OuY0ZoL56cmzUxADXGoOBb/cGOb+YsZvS+a6A==}
+  '@remedia/node-win32-arm64-msvc@0.5.2':
+    resolution: {integrity: sha512-63ZPpmvWMuCLIwhyrRe5lw6WwnACs1qhG8pR3TP+ndvILz2vDHofEF/lpdWflg2+/Y5qYcoQoJYzRl9SkFOwXg==}
     engines: {node: '>=22.18.0'}
     cpu: [arm64]
     os: [win32]
 
-  '@remedia/node-win32-ia32-msvc@0.4.0':
-    resolution: {integrity: sha512-GTqTvNZi4ZwZYWG2BAWiWDzVoKFCc0q1kmos/f/PXRiuacpTjzcsLngINl55hOr01o5mYiqrATJxCXnI7pUlOg==}
+  '@remedia/node-win32-ia32-msvc@0.5.2':
+    resolution: {integrity: sha512-8K99eYU5HlDuQrU1QZtYy/DfHfT2TCQCv49valiuUpYuCo5Y/emZ+opmwItNUhVp8JlfymcYLijDmR13cTfP2A==}
     engines: {node: '>=22.18.0'}
     cpu: [ia32]
     os: [win32]
 
-  '@remedia/node-win32-x64-msvc@0.4.0':
-    resolution: {integrity: sha512-k+rwVxAmq2Wb4gTRQjOs8Thl8dQVR+9TZIswrx9Kz6koFtYgaiPa79u+ox11Fo+9OjZEf0PSDmML/vWmMdhVSg==}
+  '@remedia/node-win32-x64-msvc@0.5.2':
+    resolution: {integrity: sha512-XbNrVyUH0mUjE4DR8tnn7lDhAYfQfGiFlWrjsLegZZR77GkoRnhG3KIn2CYM2dIykfJW+VsmaF/4BckzlHkTAg==}
     engines: {node: '>=22.18.0'}
     cpu: [x64]
     os: [win32]
 
-  '@remedia/node@0.4.0':
-    resolution: {integrity: sha512-71FCDofEZuoEWDwViR0NYWVoHUwznPxF69r5Lv/Np2ye5JK9joguXrcCgcE0vSHKrjunysSXQJNPgSBhHqUU2A==}
+  '@remedia/node@0.5.2':
+    resolution: {integrity: sha512-dz/WJTyKcMT04gpEz6z52OQ/0Q62sAH+JYMirdfeouxd/glhdA7rhnM6rwKs4PwTX2Ik/LWpiogNQ+P5TtZKPw==}
     engines: {node: '>=22.18.0'}
 
-  '@remedia/plugin-host@0.4.0':
-    resolution: {integrity: sha512-l0i7sK5NEGUkh4Py74iWQB86noy6m/iZSAQ4TEmLDDrrGkBN71rCeovmCRAe9Puukfqg3T0jYxQ5vu7P/QJ+ig==}
+  '@remedia/plugin-host@0.5.2':
+    resolution: {integrity: sha512-qWfH1zv2hD4yDL6uhZHy/HiBHC8VHBtkofQbkgjHyBn2kDmloGScxryGWtEwD+c5xDdILZJnAiJxwRyBjetdKg==}
     engines: {node: '>=22.18.0'}
 
   '@sapphire/async-queue@1.5.5':
@@ -735,8 +735,8 @@ packages:
   discord-api-types@0.38.63:
     resolution: {integrity: sha512-pF6Qq+htBYCFqIxUWdekF1at2kVVGJ5d1d6n3QkIdLyElofFUOsAsgmfdgs+W7qT5MqnQyLzJRgptJ5i3jDwHg==}
 
-  discord-player@8.0.0-dev.15:
-    resolution: {integrity: sha512-zR2h3KMaWl+Nla1g+jLB4qQBP7Ayrvy93RXXm5OvHt3ouGPQo72XvHWFgNzQlp/BHzPeC2P2tQ42O/GwTUd3ew==}
+  discord-player@8.0.0-dev.16:
+    resolution: {integrity: sha512-8nnXUXvI2VnJNCmVtxEC+mNg619pA97HuZKUITXd8UH6Xl0FH75gptG3FrptszMvdchLfM6ZZ4m4hcS/l/jxjA==}
 
   discord.js@14.28.1:
     resolution: {integrity: sha512-Je5OcqgurnIUQK4vR+gQnmzOf/lNQsD6d/UkV8ZOj+bFa5zJXPyiGXlbywp2EagwshVT18y7YNQNSRd3FjYkDw==}
@@ -830,11 +830,11 @@ packages:
 
 snapshots:
 
-  '@discord-player/plugin-host@8.0.0-dev.15(@remedia/node@0.4.0)':
+  '@discord-player/plugin-host@8.0.0-dev.16(@remedia/node@0.5.2)':
     dependencies:
       '@discordjs/collection': 2.1.1
-      '@remedia/client': 0.4.0(@remedia/node@0.4.0)
-      '@remedia/plugin-host': 0.4.0
+      '@remedia/client': 0.5.2(@remedia/node@0.5.2)
+      '@remedia/plugin-host': 0.5.2
       zod: 4.6.7
     transitivePeerDependencies:
       - '@remedia/node'
@@ -1004,71 +1004,71 @@ snapshots:
   '@oxlint/binding-win32-x64-msvc@1.98.0':
     optional: true
 
-  '@remedia/client@0.4.0(@remedia/node@0.4.0)':
+  '@remedia/client@0.5.2(@remedia/node@0.5.2)':
     dependencies:
       ws: 8.23.2
     optionalDependencies:
-      '@remedia/node': 0.4.0
+      '@remedia/node': 0.5.2
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@remedia/node-android-arm-eabi@0.4.0':
+  '@remedia/node-android-arm-eabi@0.5.2':
     optional: true
 
-  '@remedia/node-android-arm64@0.4.0':
+  '@remedia/node-android-arm64@0.5.2':
     optional: true
 
-  '@remedia/node-darwin-arm64@0.4.0':
+  '@remedia/node-darwin-arm64@0.5.2':
     optional: true
 
-  '@remedia/node-darwin-x64@0.4.0':
+  '@remedia/node-darwin-x64@0.5.2':
     optional: true
 
-  '@remedia/node-freebsd-x64@0.4.0':
+  '@remedia/node-freebsd-x64@0.5.2':
     optional: true
 
-  '@remedia/node-linux-arm-gnueabihf@0.4.0':
+  '@remedia/node-linux-arm-gnueabihf@0.5.2':
     optional: true
 
-  '@remedia/node-linux-arm64-gnu@0.4.0':
+  '@remedia/node-linux-arm64-gnu@0.5.2':
     optional: true
 
-  '@remedia/node-linux-arm64-musl@0.4.0':
+  '@remedia/node-linux-arm64-musl@0.5.2':
     optional: true
 
-  '@remedia/node-linux-x64-gnu@0.4.0':
+  '@remedia/node-linux-x64-gnu@0.5.2':
     optional: true
 
-  '@remedia/node-linux-x64-musl@0.4.0':
+  '@remedia/node-linux-x64-musl@0.5.2':
     optional: true
 
-  '@remedia/node-win32-arm64-msvc@0.4.0':
+  '@remedia/node-win32-arm64-msvc@0.5.2':
     optional: true
 
-  '@remedia/node-win32-ia32-msvc@0.4.0':
+  '@remedia/node-win32-ia32-msvc@0.5.2':
     optional: true
 
-  '@remedia/node-win32-x64-msvc@0.4.0':
+  '@remedia/node-win32-x64-msvc@0.5.2':
     optional: true
 
-  '@remedia/node@0.4.0':
+  '@remedia/node@0.5.2':
     optionalDependencies:
-      '@remedia/node-android-arm-eabi': 0.4.0
-      '@remedia/node-android-arm64': 0.4.0
-      '@remedia/node-darwin-arm64': 0.4.0
-      '@remedia/node-darwin-x64': 0.4.0
-      '@remedia/node-freebsd-x64': 0.4.0
-      '@remedia/node-linux-arm-gnueabihf': 0.4.0
-      '@remedia/node-linux-arm64-gnu': 0.4.0
-      '@remedia/node-linux-arm64-musl': 0.4.0
-      '@remedia/node-linux-x64-gnu': 0.4.0
-      '@remedia/node-linux-x64-musl': 0.4.0
-      '@remedia/node-win32-arm64-msvc': 0.4.0
-      '@remedia/node-win32-ia32-msvc': 0.4.0
-      '@remedia/node-win32-x64-msvc': 0.4.0
+      '@remedia/node-android-arm-eabi': 0.5.2
+      '@remedia/node-android-arm64': 0.5.2
+      '@remedia/node-darwin-arm64': 0.5.2
+      '@remedia/node-darwin-x64': 0.5.2
+      '@remedia/node-freebsd-x64': 0.5.2
+      '@remedia/node-linux-arm-gnueabihf': 0.5.2
+      '@remedia/node-linux-arm64-gnu': 0.5.2
+      '@remedia/node-linux-arm64-musl': 0.5.2
+      '@remedia/node-linux-x64-gnu': 0.5.2
+      '@remedia/node-linux-x64-musl': 0.5.2
+      '@remedia/node-win32-arm64-msvc': 0.5.2
+      '@remedia/node-win32-ia32-msvc': 0.5.2
+      '@remedia/node-win32-x64-msvc': 0.5.2
 
-  '@remedia/plugin-host@0.4.0': {}
+  '@remedia/plugin-host@0.5.2': {}
 
   '@sapphire/async-queue@1.5.5': {}
 
@@ -1155,11 +1155,11 @@ snapshots:
 
   discord-api-types@0.38.63: {}
 
-  discord-player@8.0.0-dev.15(@remedia/node@0.4.0):
+  discord-player@8.0.0-dev.16(@remedia/node@0.5.2):
     dependencies:
-      '@discord-player/plugin-host': 8.0.0-dev.15(@remedia/node@0.4.0)
+      '@discord-player/plugin-host': 8.0.0-dev.16(@remedia/node@0.5.2)
       '@discordjs/collection': 2.1.1
-      '@remedia/client': 0.4.0(@remedia/node@0.4.0)
+      '@remedia/client': 0.5.2(@remedia/node@0.5.2)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@remedia/node'
