@@ -1,10 +1,18 @@
 import type { Command } from '../types/command.ts';
 import { MessageFlags, Events, type Client } from 'discord.js';
+import { player } from '../core/player.ts';
 
 import play from '../commands/music/play.ts';
 import ping from '../commands/info/ping.ts';
+import skip from '../commands/music/skip.ts';
+import nowPlaying from '../commands/music/now-playing.ts';
+import pause from '../commands/music/pause.ts';
+import resume from '../commands/music/resume.ts';
+import queue from '../commands/music/queue.ts';
+import clear from '../commands/music/clear.ts';
+import stop from '../commands/music/stop.ts';
 
-const commands: Command[] = [play, ping];
+const commands: Command[] = [play, skip, nowPlaying, ping, pause, resume, queue, stop, clear];
 
 export function setupCommands(client: Client) {
   client.once(Events.ClientReady, async (ready) => {
@@ -19,7 +27,10 @@ export function setupCommands(client: Client) {
     if (!command) return;
 
     try {
-      if (command.requireVoiceChannel) {
+      // Provide guild context for useQueue() and useTimeline().
+      await player.context.provide({ guildId: interaction.guildId }, async () => {
+        if (!command.requireVoiceChannel) return command.run(interaction);
+
         const channel = interaction.member.voice.channel;
         const botChannel = interaction.guild.members.me?.voice.channel;
 
@@ -31,10 +42,8 @@ export function setupCommands(client: Client) {
           return;
         }
 
-        await command.run(interaction, channel);
-      } else {
-        await command.run(interaction);
-      }
+        return command.run(interaction, channel);
+      });
     } catch (error) {
       console.error(`/${interaction.commandName} failed:`, error);
 
