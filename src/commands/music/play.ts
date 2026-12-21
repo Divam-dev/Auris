@@ -1,11 +1,13 @@
 import { ApplicationCommandOptionType, MessageFlags } from 'discord.js';
-import type { Command } from '../../types/command.ts';
+
+import { maxQueryLength, nodeOptions } from '../../config/player.ts';
 import { player } from '../../core/player.ts';
-import { nodeOptions } from '../../config/player.ts';
+import type { Command } from '../../types/command.ts';
 import { checkVoicePermissions } from '../../utils/voice.ts';
 
 const play: Command = {
   requireVoiceChannel: true,
+
   data: {
     name: 'play',
     description: 'Play a song',
@@ -15,6 +17,7 @@ const play: Command = {
         description: 'Provides the song name or URL',
         type: ApplicationCommandOptionType.String,
         required: true,
+        maxLength: maxQueryLength,
       },
     ],
   },
@@ -46,7 +49,10 @@ const play: Command = {
       return interaction.editReply('No playable audio found.');
     }
 
-    return interaction.editReply(`Queued **${track.title}**`);
+    return interaction.editReply({
+      content: `Queued **${track.title}**`,
+      flags: MessageFlags.SuppressEmbeds,
+    });
   },
 };
 

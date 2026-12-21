@@ -1,7 +1,7 @@
 import type {
-  VoiceBasedChannel,
   ChatInputApplicationCommandData,
   ChatInputCommandInteraction,
+  VoiceBasedChannel,
 } from 'discord.js';
 
 type Interaction = ChatInputCommandInteraction<'cached'>;

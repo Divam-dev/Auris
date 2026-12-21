@@ -1,5 +1,6 @@
-import { MessageFlags } from 'discord.js';
 import { useQueue } from 'discord-player';
+import { MessageFlags } from 'discord.js';
+
 import type { Command } from '../../types/command.ts';
 
 const skip: Command = {
@@ -20,12 +21,16 @@ const skip: Command = {
       });
     }
 
-    const track = queue.currentTrack;
-
     await interaction.deferReply();
-    await queue.skip();
 
-    return interaction.editReply(`Skipped **${track?.title ?? 'current track'}**`);
+    const track = await queue.skip();
+
+    if (!track) return interaction.editReply('There is no song currently playing.');
+
+    return interaction.editReply({
+      content: `Skipped **${track.title}**`,
+      flags: MessageFlags.SuppressEmbeds,
+    });
   },
 };
 

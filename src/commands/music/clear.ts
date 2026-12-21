@@ -1,13 +1,16 @@
-import type { Command } from '../../types/command.ts';
-import { MessageFlags } from 'discord.js';
 import { useQueue } from 'discord-player';
+import { MessageFlags } from 'discord.js';
+
+import type { Command } from '../../types/command.ts';
 
 const clear: Command = {
   requireVoiceChannel: true,
+
   data: {
     name: 'clear',
     description: 'Clear the current queue',
   },
+
   async run(interaction) {
     const queue = useQueue();
 
@@ -19,6 +22,7 @@ const clear: Command = {
     }
 
     queue.clear();
+
     return interaction.reply({
       content: 'The queue has been cleared.',
       flags: MessageFlags.Ephemeral,

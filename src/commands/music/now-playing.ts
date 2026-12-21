@@ -1,28 +1,31 @@
-import type { Command } from '../../types/command.ts';
-import { MessageFlags } from 'discord.js';
 import { useQueue } from 'discord-player';
+import { MessageFlags } from 'discord.js';
+
+import type { Command } from '../../types/command.ts';
 
 const nowPlaying: Command = {
   requireVoiceChannel: true,
+
   data: {
     name: 'now-playing',
     description: 'Show the currently playing song',
   },
+
   async run(interaction) {
     const queue = useQueue();
 
-    if (!queue || !queue.isPlaying()) {
+    if (!queue?.isPlaying()) {
       return interaction.reply({
         content: 'There is no song currently playing.',
         flags: MessageFlags.Ephemeral,
       });
     }
 
-    const track = queue.currentTrack;
+    const title = queue.currentTrack?.title ?? 'unknown track';
 
     return interaction.reply({
-      content: `Now playing: **${track?.title ?? 'unknown track'}**`,
-      flags: MessageFlags.Ephemeral,
+      content: `Now playing: **${title}**`,
+      flags: MessageFlags.Ephemeral | MessageFlags.SuppressEmbeds,
     });
   },
 };

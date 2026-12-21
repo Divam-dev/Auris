@@ -1,5 +1,7 @@
 import type { GuildQueueOptions } from 'discord-player';
 
+export const maxQueryLength = 2048;
+
 export const nodeOptions: GuildQueueOptions = {
   lifecycle: {
     leaveOnEnd: true,
@@ -7,3 +9,5 @@ export const nodeOptions: GuildQueueOptions = {
     leaveOnStop: true,
   },
 };
+
+export const allowUnsafeMediaUrls = process.env.ALLOW_UNSAFE_MEDIA_URLS === 'true';

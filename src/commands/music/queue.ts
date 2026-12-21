@@ -1,36 +1,39 @@
-import type { Command } from '../../types/command.ts';
-import { MessageFlags } from 'discord.js';
 import { useQueue } from 'discord-player';
+import { MessageFlags } from 'discord.js';
+
+import type { Command } from '../../types/command.ts';
 
 const queue: Command = {
   requireVoiceChannel: true,
+
   data: {
     name: 'queue',
     description: 'Show the current queue',
   },
+
   async run(interaction) {
     const queue = useQueue();
 
-    if (!queue || !queue.isPlaying()) {
+    if (!queue?.isPlaying()) {
       return interaction.reply({
         content: 'There is no song currently playing.',
         flags: MessageFlags.Ephemeral,
       });
     }
 
-    const currentTrack = queue.currentTrack;
-
-    const upcomingTracks = queue.tracks.toArray().slice(0, 10); // Show only the next 10 tracks
+    const currentTitle = queue.currentTrack?.title ?? 'unknown track';
+    const upcoming = queue.tracks
+      .toArray()
+      .slice(0, 10)
+      .map((track, index) => `${index + 1}. ${track.title}`);
 
     const message =
-      `Now playing: **${currentTrack?.title ?? 'unknown track'}**\n\n` +
-      (upcomingTracks.length > 0
-        ? `Up next:\n${upcomingTracks.map((track, index) => `${index + 1}. ${track.title}`).join('\n')}`
-        : 'No more songs in the queue.');
+      `Now playing: **${currentTitle}**\n\n` +
+      (upcoming.length ? `Up next:\n${upcoming.join('\n')}` : 'No more songs in the queue.');
 
     return interaction.reply({
       content: message,
-      flags: MessageFlags.Ephemeral,
+      flags: MessageFlags.Ephemeral | MessageFlags.SuppressEmbeds,
     });
   },
 };

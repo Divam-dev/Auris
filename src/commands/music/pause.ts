@@ -1,13 +1,16 @@
-import type { Command } from '../../types/command.ts';
-import { MessageFlags } from 'discord.js';
 import { useTimeline } from 'discord-player';
+import { MessageFlags } from 'discord.js';
+
+import type { Command } from '../../types/command.ts';
 
 const pause: Command = {
   requireVoiceChannel: true,
+
   data: {
     name: 'pause',
     description: 'Pause the current song',
   },
+
   async run(interaction) {
     const timeline = useTimeline();
 
@@ -18,19 +21,17 @@ const pause: Command = {
       });
     }
 
-    const wasPaused = timeline.paused;
-
-    if (wasPaused) {
+    if (timeline.paused) {
       return interaction.reply({
         content: 'The song is already paused.',
         flags: MessageFlags.Ephemeral,
       });
     }
 
-    await timeline.pause();
+    const paused = await timeline.pause();
 
     return interaction.reply({
-      content: 'The song has been paused.',
+      content: paused ? 'The song has been paused.' : 'There is no song currently playing.',
       flags: MessageFlags.Ephemeral,
     });
   },

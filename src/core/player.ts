@@ -1,5 +1,6 @@
-import { Events } from 'discord.js';
 import { Player } from 'discord-player';
+import { Events } from 'discord.js';
+
 import { directMedia } from '../plugins/direct-media.ts';
 import { client } from './client.ts';
 

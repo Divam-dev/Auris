@@ -1,16 +1,16 @@
-import type { Command } from '../types/command.ts';
-import { MessageFlags, Events, type Client } from 'discord.js';
-import { player } from '../core/player.ts';
+import { Events, MessageFlags, type Client } from 'discord.js';
 
-import play from '../commands/music/play.ts';
 import ping from '../commands/info/ping.ts';
-import skip from '../commands/music/skip.ts';
+import clear from '../commands/music/clear.ts';
 import nowPlaying from '../commands/music/now-playing.ts';
 import pause from '../commands/music/pause.ts';
-import resume from '../commands/music/resume.ts';
+import play from '../commands/music/play.ts';
 import queue from '../commands/music/queue.ts';
-import clear from '../commands/music/clear.ts';
+import resume from '../commands/music/resume.ts';
+import skip from '../commands/music/skip.ts';
 import stop from '../commands/music/stop.ts';
+import { player } from '../core/player.ts';
+import type { Command } from '../types/command.ts';
 
 const commands: Command[] = [play, skip, nowPlaying, ping, pause, resume, queue, stop, clear];
 
@@ -49,8 +49,13 @@ export function setupCommands(client: Client) {
 
       const reply = { content: 'Something went wrong.', flags: MessageFlags.Ephemeral } as const;
 
-      if (interaction.deferred || interaction.replied) await interaction.followUp(reply);
-      else await interaction.reply(reply);
+      if (interaction.replied) {
+        await interaction.followUp(reply);
+      } else if (interaction.deferred) {
+        await interaction.editReply({ content: reply.content });
+      } else {
+        await interaction.reply(reply);
+      }
     }
   });
 }
