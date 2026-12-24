@@ -1,6 +1,7 @@
 import type { GuildQueueOptions } from 'discord-player';
 
 export const maxQueryLength = 2048;
+export const youtubeRetryMs = 60_000;
 
 export const nodeOptions: GuildQueueOptions = {
   lifecycle: {
@@ -10,4 +11,5 @@ export const nodeOptions: GuildQueueOptions = {
   },
 };
 
+export const searchSource = process.env.SEARCH_SOURCE === 'yt-music' ? 'yt-music' : 'youtube';
 export const allowUnsafeMediaUrls = process.env.ALLOW_UNSAFE_MEDIA_URLS === 'true';

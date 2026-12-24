@@ -3,6 +3,7 @@ import { ApplicationCommandOptionType, MessageFlags } from 'discord.js';
 import { maxQueryLength, nodeOptions } from '../../config/player.ts';
 import { player } from '../../core/player.ts';
 import type { Command } from '../../types/command.ts';
+import { resolveQuery } from '../../utils/search.ts';
 import { checkVoicePermissions } from '../../utils/voice.ts';
 
 const play: Command = {
@@ -23,7 +24,7 @@ const play: Command = {
   },
 
   async run(interaction, channel) {
-    const query = interaction.options.getString('query', true);
+    const query = interaction.options.getString('query', true).trim();
     const error = checkVoicePermissions(channel);
 
     if (error) {
@@ -35,8 +36,35 @@ const play: Command = {
 
     await interaction.deferReply();
 
-    const { track } = await player.play(channel, query, {
-      requestedBy: interaction.user.id,
+    const resource = await resolveQuery(query);
+
+    if (!resource) {
+      return interaction.editReply('No songs found.');
+    }
+
+    const searchResult = await player
+      .search(resource, { requestedBy: interaction.user.id })
+      .catch((cause: unknown) => {
+        console.warn('Search failed:', cause);
+        return null;
+      });
+
+    if (!searchResult) {
+      return interaction.editReply('Could not load the requested audio.');
+    }
+
+    const { playlist, tracks } = searchResult;
+    const [track] = tracks;
+
+    if (!track) {
+      return interaction.editReply('No playable audio found.');
+    }
+
+    const content = playlist
+      ? `Queued **${tracks.length}** songs from **${playlist.title}**`
+      : `Queued **${track.title}**`;
+
+    await player.play(channel, searchResult, {
       nodeOptions: {
         ...nodeOptions,
         metadata: {
@@ -45,14 +73,7 @@ const play: Command = {
       },
     });
 
-    if (!track) {
-      return interaction.editReply('No playable audio found.');
-    }
-
-    return interaction.editReply({
-      content: `Queued **${track.title}**`,
-      flags: MessageFlags.SuppressEmbeds,
-    });
+    return interaction.editReply({ content, flags: MessageFlags.SuppressEmbeds });
   },
 };
 

@@ -22,6 +22,13 @@ A Discord music bot built with TypeScript, discord.js and discord-player.
 - Node.js >= 22.18.0
 - pnpm
 
+## Music search
+
+Set `SEARCH_SOURCE` in `.env` to choose where `/play` searches by name:
+
+- `youtube` (default)
+- `yt-music`, which falls back to YouTube if the search fails
+
 ## Direct media
 
 By default, `/play` accepts HTTPS attachment links from `cdn.discordapp.com` and `media.discordapp.net`.
