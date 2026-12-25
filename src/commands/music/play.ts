@@ -60,18 +60,33 @@ const play: Command = {
       return interaction.editReply('No playable audio found.');
     }
 
-    const content = playlist
+    let content = playlist
       ? `Queued **${tracks.length}** songs from **${playlist.title}**`
       : `Queued **${track.title}**`;
 
-    await player.play(channel, searchResult, {
-      nodeOptions: {
-        ...nodeOptions,
-        metadata: {
-          textChannelId: interaction.channelId,
+    const metadata = { textChannelId: interaction.channelId };
+
+    // nodeOptions only apply to a new queue, so update an existing one here.
+    player.getQueue(interaction.guildId)?.setMetadata(metadata);
+
+    try {
+      await player.play(channel, searchResult, {
+        nodeOptions: {
+          ...nodeOptions,
+          metadata,
         },
-      },
-    });
+      });
+    } catch (cause) {
+      // If only the audio failed, the tracks are still queued and the playerError handler moves on.
+      const queued = player.getQueue(interaction.guildId)?.tracks.toArray() ?? [];
+
+      if (!queued.some((item) => tracks.includes(item))) throw cause;
+
+      content =
+        tracks.length > 1 && playlist
+          ? `${content}, but the first one could not be played.`
+          : `Could not play **${track.title}**.`;
+    }
 
     return interaction.editReply({ content, flags: MessageFlags.SuppressEmbeds });
   },

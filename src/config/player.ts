@@ -1,6 +1,7 @@
 import type { GuildQueueOptions } from 'discord-player';
 
 export const maxQueryLength = 2048;
+export const maxConsecutiveErrors = 5;
 export const youtubeRetryMs = 60_000;
 
 export const nodeOptions: GuildQueueOptions = {
