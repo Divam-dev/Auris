@@ -8,10 +8,10 @@ A Discord music bot built with TypeScript, discord.js and discord-player.
 - [x] Slash command handler
 - [x] Audio playback
 - [x] Plugin system
-- [ ] Queue management
-- [ ] Playback controls
-- [ ] Music search
-- [ ] Additional audio sources
+- [x] Queue management
+- [x] Playback controls
+- [x] Music search
+- [x] Additional audio sources
 - [ ] Interactive player controls
 - [ ] Audio filters
 - [ ] Autoplay
@@ -22,12 +22,40 @@ A Discord music bot built with TypeScript, discord.js and discord-player.
 - Node.js >= 22.18.0
 - pnpm
 
+## Getting started
+
+1. Install dependencies from the project root.
+
+   ```bash
+   pnpm install
+   ```
+
+2. Copy [`.env.example`](.env.example) to `.env` in the project root.
+   Set `DISCORD_TOKEN` in `.env` to your bot token from the [Discord Developer Portal](https://discord.com/developers/applications).
+   You can leave the other settings at their defaults.
+
+3. Build and start the bot.
+
+   ```bash
+   pnpm build
+   pnpm start
+   ```
+
+For development, use `pnpm dev` to restart the bot automatically when the source files change.
+
 ## Music search
 
 Set `SEARCH_SOURCE` in `.env` to choose where `/play` searches by name:
 
 - `youtube` (default)
 - `yt-music`, which falls back to YouTube if the search fails
+
+## Spotify
+
+`/play` accepts Spotify track, album and playlist links.
+The audio comes from YouTube or YouTube Music, depending on `SEARCH_SOURCE`.
+
+No setup is needed. To use the official Spotify API instead, set both `DP_SPOTIFY_CLIENT_ID` and `DP_SPOTIFY_CLIENT_SECRET` in `.env` and restart the bot.
 
 ## Direct media
 

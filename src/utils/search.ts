@@ -16,6 +16,12 @@ const youtubeWithoutScheme = /^(?:(?:www|m|music)\.)?(?:youtube\.com|youtu\.be)\
 // Song mixes end with the ID of the video they start from.
 const songMix = /^RD(?:AMVM)?([\w-]{11})$/;
 
+const spotifyLink =
+  /^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist)\/([a-z0-9]{22})\/?(?:[?#].*)?$/i;
+const spotifyUri = /^spotify:(track|album|playlist):([a-z0-9]{22})$/i;
+const spotifyInput =
+  /^(?:spotify:|spsearch:|(?:https?:\/\/)?(?:open\.spotify\.com|spotify\.link)(?:[/?#]|$))/i;
+
 function getVideoId(url: URL) {
   const [, first, second] = url.pathname.split('/');
 
@@ -46,11 +52,22 @@ function normalizeUrl(query: string) {
   return `${buildVideoUrl(id)}&list=${encodeURIComponent(list)}`;
 }
 
-export async function resolveQuery(input: string): Promise<string> {
+export async function resolveQuery(input: string): Promise<string | null> {
+  if (spotifyInput.test(input)) {
+    const match = spotifyLink.exec(input) ?? spotifyUri.exec(input);
+
+    return match ? `https://open.spotify.com/${match[1].toLowerCase()}/${match[2]}` : null;
+  }
+
   const query = youtubeWithoutScheme.test(input) ? `https://${input}` : input;
 
   if (isUrl(query)) return normalizeUrl(query);
-  if (!query || searchSource === 'youtube') return query;
+  if (!query) return null;
+
+  // The youtube: prefix keeps text searches away from Spotify.
+  const youtubeSearch = `youtube:${query}`;
+
+  if (searchSource === 'youtube') return youtubeSearch;
 
   const timer = new AbortController();
 
@@ -62,15 +79,15 @@ export async function resolveQuery(input: string): Promise<string> {
 
     if (songs === null) {
       console.warn('YouTube Music search timed out. Falling back to YouTube.');
-      return query;
+      return youtubeSearch;
     }
 
     const song = songs.find((item) => item.id);
 
-    return song?.id ? buildVideoUrl(song.id) : query;
+    return song?.id ? buildVideoUrl(song.id) : youtubeSearch;
   } catch (error) {
     console.warn('YouTube Music search failed. Falling back to YouTube.', error);
-    return query;
+    return youtubeSearch;
   } finally {
     timer.abort();
   }
