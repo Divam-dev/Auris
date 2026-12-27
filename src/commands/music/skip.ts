@@ -14,18 +14,17 @@ const skip: Command = {
   async run(interaction) {
     const queue = useQueue();
 
-    if (!queue?.isPlaying()) {
-      return interaction.reply({
-        content: 'There is no song currently playing.',
-        flags: MessageFlags.Ephemeral,
-      });
+    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
+    const track = await queue?.skip();
+
+    if (!queue || !track) {
+      return interaction.editReply('There is no song currently playing.');
     }
 
-    await interaction.deferReply();
-
-    const track = await queue.skip();
-
-    if (!track) return interaction.editReply('There is no song currently playing.');
+    if (!queue.isPlaying() && !queue.size) {
+      await queue.stop();
+    }
 
     return interaction.editReply({
       content: `Skipped **${track.title}**`,

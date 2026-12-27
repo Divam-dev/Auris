@@ -9,6 +9,7 @@ export const nodeOptions: GuildQueueOptions = {
     leaveOnEnd: true,
     leaveOnEndCooldown: 60_000,
     leaveOnStop: true,
+    leaveOnStopCooldown: 60_000,
   },
 };
 

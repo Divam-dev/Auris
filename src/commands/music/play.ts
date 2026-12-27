@@ -34,7 +34,10 @@ const play: Command = {
       });
     }
 
-    await interaction.deferReply();
+    await interaction.reply({
+      content: 'Searching…',
+      flags: MessageFlags.Ephemeral,
+    });
 
     const resource = await resolveQuery(query);
 
@@ -60,7 +63,7 @@ const play: Command = {
       return interaction.editReply('No playable audio found.');
     }
 
-    let content = playlist
+    const content = playlist
       ? `Queued **${tracks.length}** songs from **${playlist.title}**`
       : `Queued **${track.title}**`;
 
@@ -77,18 +80,35 @@ const play: Command = {
         },
       });
     } catch (cause) {
-      // If only the audio failed, the tracks are still queued and the playerError handler moves on.
+      console.warn('Playback failed:', cause);
+
       const queued = player.getQueue(interaction.guildId)?.tracks.toArray() ?? [];
+      const pending = new Set(queued);
 
-      if (!queued.some((item) => tracks.includes(item))) throw cause;
+      await interaction.editReply({
+        content: `Could not play **${track.title}**.`,
+        flags: MessageFlags.SuppressEmbeds,
+      });
 
-      content =
-        tracks.length > 1 && playlist
-          ? `${content}, but the first one could not be played.`
-          : `Could not play **${track.title}**.`;
+      // The remaining playlist tracks may still be queued.
+      if (playlist && tracks.slice(1).some((item) => pending.has(item))) {
+        await interaction.followUp({
+          content: `Added songs from **${playlist.title}** to the queue.`,
+          flags: MessageFlags.SuppressEmbeds,
+        });
+      }
+
+      return;
     }
 
-    return interaction.editReply({ content, flags: MessageFlags.SuppressEmbeds });
+    await interaction.followUp({
+      content,
+      flags: MessageFlags.SuppressEmbeds,
+    });
+
+    await interaction.deleteReply().catch((error) => {
+      console.warn('Could not delete the private reply:', error);
+    });
   },
 };
 

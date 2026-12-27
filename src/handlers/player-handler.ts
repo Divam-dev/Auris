@@ -44,9 +44,6 @@ export function setupPlayerEvents(player: Player) {
 
       if (shouldStop) {
         void notify(queue, `Playback stopped after ${errorCount} failed songs in a row.`);
-      } else if (errorCount > 1 || queue.stats.tracksStarted) {
-        // The /play reply already reports the first song of a new queue.
-        void notify(queue, `Could not play **${track.title}**.`);
       }
 
       if (queue.size && !shouldStop) {
