@@ -6,8 +6,12 @@ export const extractorRetryMs = 60_000;
 
 export const nodeOptions: GuildQueueOptions = {
   lifecycle: {
+    leaveOnEmpty: true,
+    leaveOnEmptyCooldown: 3 * 60_000,
+
     leaveOnEnd: true,
     leaveOnEndCooldown: 60_000,
+
     leaveOnStop: true,
     leaveOnStopCooldown: 60_000,
   },

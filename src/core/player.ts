@@ -17,6 +17,16 @@ export const player = new Player({
 
     return guild.shard.send(payload);
   },
+
+  async resolveVoiceChannelUsers(guildId, channelId) {
+    const guild = client.guilds.cache.get(guildId);
+
+    if (!guild) return null;
+
+    return guild.voiceStates.cache
+      .filter((state) => state.channelId === channelId && !state.member?.user.bot)
+      .map((state) => state.id);
+  },
 });
 
 async function registerExtractors() {
