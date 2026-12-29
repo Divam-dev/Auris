@@ -1,7 +1,7 @@
 import { useTimeline } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const resume: Command = {
   requireVoiceChannel: true,
@@ -15,25 +15,20 @@ const resume: Command = {
     const timeline = useTimeline();
 
     if (!timeline?.track) {
-      return interaction.reply({
-        content: 'There is no song currently playing.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'There is no song currently playing.');
     }
 
     if (!timeline.paused) {
-      return interaction.reply({
-        content: 'The song is already playing.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'The song is already playing.');
     }
 
     const resumed = await timeline.resume();
 
-    return interaction.reply({
-      content: resumed ? 'The song has been resumed.' : 'There is no song currently playing.',
-      flags: MessageFlags.Ephemeral,
-    });
+    if (!resumed) {
+      return reply.error(interaction, 'There is no song currently playing.');
+    }
+
+    return reply.success(interaction, 'The song has been resumed.');
   },
 };
 

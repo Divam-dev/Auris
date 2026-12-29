@@ -1,7 +1,8 @@
 import { QueueRepeatMode, useQueue } from 'discord-player';
-import { ApplicationCommandOptionType, MessageFlags } from 'discord.js';
+import { ApplicationCommandOptionType } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const modes = [
   { name: 'Off', value: QueueRepeatMode.OFF },
@@ -30,28 +31,19 @@ const loop: Command = {
     const queue = useQueue();
 
     if (!queue?.isPlaying()) {
-      return interaction.reply({
-        content: 'There is no song currently playing.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'There is no song currently playing.');
     }
 
     const value = interaction.options.getInteger('mode', true);
     const mode = modes[value];
 
     if (mode?.value !== value) {
-      return interaction.reply({
-        content: 'Unknown repeat mode.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'Unknown repeat mode.');
     }
 
     queue.setRepeatMode(mode.value);
 
-    return interaction.reply({
-      content: `Repeat mode: **${mode.name}**`,
-      flags: MessageFlags.Ephemeral,
-    });
+    return reply.success(interaction, `Repeat mode: **${mode.name}**`);
   },
 };
 

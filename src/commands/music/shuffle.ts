@@ -1,7 +1,7 @@
 import { useQueue } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const shuffle: Command = {
   requireVoiceChannel: true,
@@ -15,18 +15,12 @@ const shuffle: Command = {
     const queue = useQueue();
 
     if (!queue || queue.size < 2) {
-      return interaction.reply({
-        content: 'You need at least two upcoming songs to shuffle.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'You need at least two upcoming songs to shuffle.');
     }
 
     queue.enableShuffle(false);
 
-    return interaction.reply({
-      content: `Shuffled **${queue.size}** upcoming songs.`,
-      flags: MessageFlags.Ephemeral,
-    });
+    return reply.success(interaction, `Shuffled **${queue.size}** upcoming songs.`);
   },
 };
 

@@ -1,7 +1,7 @@
 import { useQueue } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const skip: Command = {
   requireVoiceChannel: true,
@@ -14,22 +14,19 @@ const skip: Command = {
   async run(interaction) {
     const queue = useQueue();
 
-    await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+    await reply.defer(interaction);
 
     const track = await queue?.skip();
 
     if (!queue || !track) {
-      return interaction.editReply('There is no song currently playing.');
+      return reply.error(interaction, 'There is no song currently playing.');
     }
 
     if (!queue.isPlaying() && !queue.size) {
       await queue.stop();
     }
 
-    return interaction.editReply({
-      content: `Skipped **${track.title}**`,
-      flags: MessageFlags.SuppressEmbeds,
-    });
+    return reply.success(interaction, `Skipped **${track.title}**`);
   },
 };
 

@@ -1,7 +1,7 @@
 import { useQueue } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const stop: Command = {
   requireVoiceChannel: true,
@@ -15,18 +15,12 @@ const stop: Command = {
     const queue = useQueue();
 
     if (!queue) {
-      return interaction.reply({
-        content: 'There is no queue to stop.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'There is no queue to stop.');
     }
 
     await queue.destroy();
 
-    return interaction.reply({
-      content: 'The current song has been stopped.',
-      flags: MessageFlags.Ephemeral,
-    });
+    return reply.success(interaction, 'The current song has been stopped.');
   },
 };
 

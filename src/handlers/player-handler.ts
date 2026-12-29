@@ -1,19 +1,19 @@
 import type { GuildQueue, Player } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import { maxConsecutiveErrors } from '../config/player.ts';
 import { client } from '../core/client.ts';
+import { embed } from '../ui/embed.ts';
 
 const errorCounts = new WeakMap<GuildQueue, number>();
 
-async function notify(queue: GuildQueue, content: string) {
+async function notifyError(queue: GuildQueue, description: string) {
   const { textChannelId } = (queue.metadata ?? {}) as { textChannelId?: string };
   const channel = textChannelId ? client.channels.cache.get(textChannelId) : null;
 
   if (!channel?.isSendable()) return;
 
   try {
-    await channel.send({ content, flags: MessageFlags.SuppressEmbeds });
+    await channel.send({ embeds: [embed.error(description)] });
   } catch (error) {
     console.error('Could not send the message:', error);
   }
@@ -43,7 +43,7 @@ export function setupPlayerEvents(player: Player) {
       const shouldStop = errorCount >= maxConsecutiveErrors;
 
       if (shouldStop) {
-        void notify(queue, `Playback stopped after ${errorCount} failed songs in a row.`);
+        void notifyError(queue, `Playback stopped after ${errorCount} failed songs in a row.`);
       }
 
       if (queue.size && !shouldStop) {

@@ -1,4 +1,4 @@
-import { Events, MessageFlags, type Client } from 'discord.js';
+import { Events, type Client } from 'discord.js';
 
 import ping from '../commands/info/ping.ts';
 import clear from '../commands/music/clear.ts';
@@ -13,6 +13,7 @@ import skip from '../commands/music/skip.ts';
 import stop from '../commands/music/stop.ts';
 import { player } from '../core/player.ts';
 import type { Command } from '../types/command.ts';
+import { reply } from '../ui/reply.ts';
 
 const commands: Command[] = [
   play,
@@ -49,11 +50,10 @@ export function setupCommands(client: Client) {
         const botChannel = interaction.guild.members.me?.voice.channel;
 
         if (!channel || (botChannel && channel.id !== botChannel.id)) {
-          await interaction.reply({
-            content: botChannel ? `Join <#${botChannel.id}> first.` : 'Join a voice channel first.',
-            flags: MessageFlags.Ephemeral,
-          });
-          return;
+          return reply.error(
+            interaction,
+            botChannel ? `Join <#${botChannel.id}> first.` : 'Join a voice channel first.',
+          );
         }
 
         return command.run(interaction, channel);
@@ -61,15 +61,9 @@ export function setupCommands(client: Client) {
     } catch (error) {
       console.error(`/${interaction.commandName} failed:`, error);
 
-      const reply = { content: 'Something went wrong.', flags: MessageFlags.Ephemeral } as const;
-
-      if (interaction.replied) {
-        await interaction.followUp(reply);
-      } else if (interaction.deferred) {
-        await interaction.editReply({ content: reply.content });
-      } else {
-        await interaction.reply(reply);
-      }
+      await reply.error(interaction, 'Something went wrong.').catch((cause) => {
+        console.error('Could not send the error reply:', cause);
+      });
     }
   });
 }

@@ -1,8 +1,10 @@
-import { ApplicationCommandOptionType, MessageFlags } from 'discord.js';
+import { ApplicationCommandOptionType } from 'discord.js';
 
 import { maxQueryLength, nodeOptions } from '../../config/player.ts';
 import { player } from '../../core/player.ts';
 import type { Command } from '../../types/command.ts';
+import { embed } from '../../ui/embed.ts';
+import { reply } from '../../ui/reply.ts';
 import { resolveQuery } from '../../utils/search.ts';
 import { checkVoicePermissions } from '../../utils/voice.ts';
 
@@ -27,22 +29,14 @@ const play: Command = {
     const query = interaction.options.getString('query', true).trim();
     const error = checkVoicePermissions(channel);
 
-    if (error) {
-      return interaction.reply({
-        content: error,
-        flags: MessageFlags.Ephemeral,
-      });
-    }
+    if (error) return reply.error(interaction, error);
 
-    await interaction.reply({
-      content: 'Searching…',
-      flags: MessageFlags.Ephemeral,
-    });
+    await reply.info(interaction, 'Searching…');
 
     const resource = await resolveQuery(query);
 
     if (!resource) {
-      return interaction.editReply('No songs found.');
+      return reply.error(interaction, 'No songs found.');
     }
 
     const searchResult = await player
@@ -53,14 +47,14 @@ const play: Command = {
       });
 
     if (!searchResult) {
-      return interaction.editReply('Could not load the requested audio.');
+      return reply.error(interaction, 'Could not load the requested audio.');
     }
 
     const { playlist, tracks } = searchResult;
     const [track] = tracks;
 
     if (!track) {
-      return interaction.editReply('No playable audio found.');
+      return reply.error(interaction, 'No playable audio found.');
     }
 
     const content = playlist
@@ -85,26 +79,19 @@ const play: Command = {
       const queued = player.getQueue(interaction.guildId)?.tracks.toArray() ?? [];
       const pending = new Set(queued);
 
-      await interaction.editReply({
-        content: `Could not play **${track.title}**.`,
-        flags: MessageFlags.SuppressEmbeds,
-      });
+      await reply.error(interaction, `Could not play **${track.title}**.`);
 
       // The remaining playlist tracks may still be queued.
       if (playlist && tracks.slice(1).some((item) => pending.has(item))) {
         await interaction.followUp({
-          content: `Added songs from **${playlist.title}** to the queue.`,
-          flags: MessageFlags.SuppressEmbeds,
+          embeds: [embed.success(`Added songs from **${playlist.title}** to the queue.`)],
         });
       }
 
       return;
     }
 
-    await interaction.followUp({
-      content,
-      flags: MessageFlags.SuppressEmbeds,
-    });
+    await interaction.followUp({ embeds: [embed.success(content)] });
 
     await interaction.deleteReply().catch((error) => {
       console.warn('Could not delete the private reply:', error);

@@ -1,7 +1,7 @@
 import { useQueue } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const queue: Command = {
   requireVoiceChannel: true,
@@ -15,10 +15,7 @@ const queue: Command = {
     const queue = useQueue();
 
     if (!queue?.isPlaying()) {
-      return interaction.reply({
-        content: 'There is no song currently playing.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'There is no song currently playing.');
     }
 
     const currentTitle = queue.currentTrack?.title ?? 'unknown track';
@@ -31,10 +28,7 @@ const queue: Command = {
       `Now playing: **${currentTitle}**\n\n` +
       (upcoming.length ? `Up next:\n${upcoming.join('\n')}` : 'No more songs in the queue.');
 
-    return interaction.reply({
-      content: message,
-      flags: MessageFlags.Ephemeral | MessageFlags.SuppressEmbeds,
-    });
+    return reply.info(interaction, message);
   },
 };
 

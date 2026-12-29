@@ -1,7 +1,7 @@
 import { useQueue } from 'discord-player';
-import { MessageFlags } from 'discord.js';
 
 import type { Command } from '../../types/command.ts';
+import { reply } from '../../ui/reply.ts';
 
 const clear: Command = {
   requireVoiceChannel: true,
@@ -15,18 +15,12 @@ const clear: Command = {
     const queue = useQueue();
 
     if (!queue) {
-      return interaction.reply({
-        content: 'There is no queue to clear.',
-        flags: MessageFlags.Ephemeral,
-      });
+      return reply.error(interaction, 'There is no queue to clear.');
     }
 
     queue.clear();
 
-    return interaction.reply({
-      content: 'The queue has been cleared.',
-      flags: MessageFlags.Ephemeral,
-    });
+    return reply.success(interaction, 'The queue has been cleared.');
   },
 };
 

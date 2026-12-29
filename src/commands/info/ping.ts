@@ -1,4 +1,5 @@
 import type { Command } from '../../types/command.ts';
+import { embed } from '../../ui/embed.ts';
 
 const ping: Command = {
   data: {
@@ -7,7 +8,7 @@ const ping: Command = {
   },
 
   async run(interaction) {
-    await interaction.reply('Pong!');
+    return interaction.reply({ embeds: [embed.info('Pong!')] });
   },
 };
 
