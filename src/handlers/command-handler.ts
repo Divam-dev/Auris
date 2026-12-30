@@ -1,6 +1,7 @@
 import { Events, type Client } from 'discord.js';
 
 import ping from '../commands/info/ping.ts';
+import back from '../commands/music/back.ts';
 import clear from '../commands/music/clear.ts';
 import loop from '../commands/music/loop.ts';
 import nowPlaying from '../commands/music/now-playing.ts';
@@ -8,6 +9,7 @@ import pause from '../commands/music/pause.ts';
 import play from '../commands/music/play.ts';
 import queue from '../commands/music/queue.ts';
 import resume from '../commands/music/resume.ts';
+import seek from '../commands/music/seek.ts';
 import shuffle from '../commands/music/shuffle.ts';
 import skip from '../commands/music/skip.ts';
 import stop from '../commands/music/stop.ts';
@@ -19,6 +21,8 @@ const commands: Command[] = [
   play,
   skip,
   nowPlaying,
+  back,
+  seek,
   ping,
   pause,
   resume,
