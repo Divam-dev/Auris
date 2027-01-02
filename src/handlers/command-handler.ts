@@ -3,6 +3,8 @@ import { Events, type Client } from 'discord.js';
 import ping from '../commands/info/ping.ts';
 import back from '../commands/music/back.ts';
 import clear from '../commands/music/clear.ts';
+import join from '../commands/music/join.ts';
+import leave from '../commands/music/leave.ts';
 import loop from '../commands/music/loop.ts';
 import nowPlaying from '../commands/music/now-playing.ts';
 import pause from '../commands/music/pause.ts';
@@ -31,6 +33,8 @@ const commands: Command[] = [
   clear,
   shuffle,
   loop,
+  join,
+  leave,
 ];
 
 export function setupCommands(client: Client) {

@@ -8,19 +8,22 @@ const stop: Command = {
 
   data: {
     name: 'stop',
-    description: 'Stop the current song and clear the queue',
+    description: 'Stop playback and clear the queue',
   },
 
   async run(interaction) {
+    await reply.defer(interaction);
+
     const queue = useQueue();
 
-    if (!queue) {
-      return reply.error(interaction, 'There is no queue to stop.');
+    if (!queue?.isPlaying()) {
+      return reply.error(interaction, 'There is nothing to stop.');
     }
 
-    await queue.destroy();
+    await queue.stop();
+    queue.clear();
 
-    return reply.success(interaction, 'The current song has been stopped.');
+    return reply.success(interaction, 'Playback stopped and the queue has been cleared.');
   },
 };
 
